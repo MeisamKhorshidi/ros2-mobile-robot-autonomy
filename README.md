@@ -107,7 +107,7 @@ python scripts/analyze_results.py
 python -m unittest discover -s tests -v
 ```
 
-Offline validation runs in GitHub Actions. The ROS runtime experiments were conducted in the lab simulation; a fresh end-to-end ROS build and runtime test of the current checkout is pending.
+Offline validation runs in GitHub Actions. A fresh workspace build and installed-package runtime checks were completed on December 28, 2026. Both goals in a two-waypoint interior mission succeeded. A separate obstacle-insertion check timed out after 120 s with successful obstacle cleanup. These checks are separate from the archived benchmarks.
 
 | Directory | Contents |
 |---|---|

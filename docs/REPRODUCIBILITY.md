@@ -172,4 +172,14 @@ In a non-ROS terminal, use the analysis requirements as described in the README.
 | Goal stationary or repeated turns | Inspect localization, global/local costmaps and room clearance; a blocked goal can time out. |
 | A new trial fails to start | Verify robot pose, clear floor space and that the previous goal has terminated. |
 
-The offline tests cover geometry, the recorded dataset, and result calculations. A fresh end-to-end ROS build and runtime test of the current checkout is pending.
+The offline tests cover geometry, the recorded dataset, and result calculations. A fresh workspace build and package installation were verified on December 28, 2026.
+
+## Release workspace validation
+
+| Check | Outcome |
+|---|---|
+| Workspace build | Passed |
+| Installed waypoint mission | 2/2 goals succeeded |
+| Obstacle insertion experiment | Timeout; obstacle successfully removed |
+
+The runtime checks used the existing Gazebo/Nav2 simulation. They are separate from the archived benchmark cohorts. The controller benchmark and a fresh launch using the packaged navigation configuration were not repeated.
