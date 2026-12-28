@@ -1,6 +1,6 @@
 # Reproducibility guide
 
-The archived dataset is from a ROS 2 Humble simulation with TurtleBot3 Waffle Pi and Gazebo Classic. These commands target that environment and are not intended for a physical robot. Keep one velocity command source active at a time. The archive does not include the upstream robot/world packages; install them as dependencies.
+The archived dataset is from a ROS 2 Humble simulation with TurtleBot3 Waffle Pi and Gazebo Classic. These commands target that environment and are not intended for a physical robot. Keep one velocity command source active at a time. Install the upstream robot and simulation world packages as dependencies.
 
 ## Installation
 
@@ -168,8 +168,8 @@ In a non-ROS terminal, use the analysis requirements as described in the README.
 | ros2 command not found | Source /opt/ros/humble/setup.bash and the built workspace. |
 | map frame missing | AMCL must be active, receive scans and have a valid initial pose; check TF and /amcl_pose. |
 | Transform data too old | All simulation nodes, action goals and RViz must use simulation time. |
-| Planner plugin fails to load | Use the supplied Humble-compatible Nav2 config; do not mix ROS distribution-specific plugin identifiers. |
+| Planner plugin fails to load | Use this repository's Humble-compatible Nav2 config; do not mix ROS distribution-specific plugin identifiers. |
 | Goal stationary or repeated turns | Inspect localization, global/local costmaps and room clearance; a blocked goal can time out. |
 | A new trial fails to start | Verify robot pose, clear floor space and that the previous goal has terminated. |
 
-The entry points and procedure were prepared from the recorded setup; smoke-test them in the target ROS installation. ROS runtime is not available in the offline packaging environment.
+The offline tests cover geometry, the recorded dataset, and result calculations. A fresh end-to-end ROS build and runtime test of the current checkout is pending.

@@ -2,7 +2,7 @@
 
 ## Data provenance
 
-Recorded CSV and JSON files were extracted from the supplied workspace snapshot. These files retain the recorded values and outcomes. Console log paths containing the original home directory have been replaced with a generic workspace marker. The generated occupancy map and mission/Nav2 configuration accompany the dataset. Figures are generated from the archived CSV and JSON, not manually drawn example trajectories.
+The dataset contains CSV and JSON telemetry from the December 27–28, 2026 simulation runs, together with the saved occupancy grid and mission/Nav2 configuration. The recorded numerical values and outcomes are retained. Machine-specific home-directory paths in console logs are anonymized. All figures are generated from the recorded telemetry.
 
 The results describe one simulated robot and small cohorts, not performance guarantees.
 
@@ -20,7 +20,7 @@ The designated benchmark is six attempts after the initial commissioning run, of
 
 The measured leg is a start-to-goal navigation action, excluding the preparation movement. The first global plan is recorded and an approximately midpoint obstacle (0.10 m radius, 0.35 m height) is inserted using the observed map-to-odom transform, treating odometry as Gazebo world coordinates. In the original setup, comparison at a stationary pose showed Gazebo pose matching odometry. This relationship must be reverified whenever the environment changes; AMCL corrections can change map-to-odom coordinates. Baselines do not insert an obstacle.
 
-Two route geometries were used. For each, the archived baseline and actual obstacle trial(s) are retained. The exterior timeout had a 120 s wall limit; duration and final metrics were missing in its original summary. A separate interior attempt failed during preparation and is not counted as a completed or obstacle-insertion trial. There were two successful obstacle runs, one timeout with actual insertion, and two successful baseline runs. Do not pool the differing routes as if start conditions were standardized or claim a 100% success rate.
+Two route geometries were used. For each, the archived baseline and actual obstacle trial(s) are retained. The exterior timeout had a 120 s wall limit; duration and final metrics were missing in its original summary. A separate interior attempt failed during preparation and is not counted as a completed or obstacle-insertion trial. There were two successful obstacle runs, one timeout with actual insertion, and two successful baseline runs. The two routes are reported separately because their geometry and start conditions differ.
 
 The offline analysis selects the first post-spawn plan that begins at least approximately 0.15 m upstream of the cylinder and has a minimum center-to-polyline distance of 0.32 m or more. This is an explicit descriptive filter for visualization, not the algorithm Nav2 uses. The first successful exterior and interior selected plans had center-to-path distances of 0.566 m and 0.530 m, respectively. The timed-out trial also had a selected detour, illustrating that a feasible-looking global plan does not guarantee execution.
 

@@ -1,48 +1,58 @@
 # ROS 2 Mobile Robot Autonomy
 
-**Closed-loop motion control, LiDAR mapping, autonomous waypoint navigation and runtime obstacle replanning in Gazebo.**
+[![Offline validation](https://github.com/MeisamKhorshidi/ros2-mobile-robot-autonomy/actions/workflows/offline-validation.yml/badge.svg?branch=main)](https://github.com/MeisamKhorshidi/ros2-mobile-robot-autonomy/actions/workflows/offline-validation.yml)
 
-An integrated simulation project by Meisam Khorshidi, built on ROS 2 Humble and the TurtleBot3 Waffle Pi. The objective is to develop a measurable autonomy workflow, from low-level motion control to mission execution and evaluation under unexpected obstacles.
+Mobile robot navigation in Gazebo using ROS 2 Humble, TurtleBot3 Waffle Pi, SLAM Toolbox and Nav2. The project brings together odometry feedback control, LiDAR mapping, localization, autonomous waypoint missions and replanning after an unexpected obstacle is introduced.
 
-| Closed-loop control | Waypoint navigation | Runtime obstacle insertion |
-| :--- | :--- | :--- |
-| **86.7%** reduction in mean position closing error | **15/15** goals reached in five completed benchmark missions | **2/3** obstacle-insertion trials reached their goals |
-| Five trials per controller | Six benchmark attempts; one startup failure | One timeout; both baseline trials succeeded |
+The evaluation focuses on tracking accuracy, mission completion and how navigation behaves when the original path becomes blocked.
 
-## System architecture
+| Feedback control | Waypoint missions | Obstacle replanning |
+|---|---|---|
+| **86.7%** lower mean position closing error | **15/15** goals with results succeeded | **2/3** obstacle-insertion trials succeeded |
+| 5 trials per controller | 5 completed missions / 6 attempts | 1 timeout; 2 successful baselines |
 
-```mermaid
-flowchart LR
-    G["Gazebo · TurtleBot3"] -->|LiDAR /scan| S["SLAM Toolbox"]
-    S -->|Saved occupancy map| A["AMCL localization"]
-    G -->|/odom, TF| A
-    G -->|LiDAR| N["Nav2 planner, controller & recovery"]
-    A -->|map → odom| N
-    M["Mission manager"] -->|NavigateToPose action| N
-    E["Obstacle experiment"] -->|Spawn/Delete entity| G
-    E -->|NavigateToPose action| N
-    N -->|/cmd_vel| G
-    C["Square controller (standalone test)"] -->|/cmd_vel| G
-    G -->|Odometry| C
-    G -->|Odometry| D["Recorded CSV / JSON"]
-    N -->|Plans & feedback| D
-    M --> D
-    E --> D
-    C --> D
-    D --> P["Offline metrics & plots"]
-```
+## Mapping and autonomous navigation
 
-SLAM and AMCL are used in separate mapping and navigation sessions. The square controller is evaluated separately from Nav2 so that only one controller commands the robot at a time.
+![Recorded occupancy map and five executed waypoint missions](docs/figures/mapping_missions.png)
 
-**Custom development:** ROS 2 Python nodes for timed and feedback-controlled square trajectories, sequential action-based waypoint execution, simulation-clock readiness checks, runtime obstacle placement, map-to-world coordinate transformation, experiment logging, timeout handling and quantitative post-processing.
+The TurtleBot3 house environment was mapped through teleoperated 2D LiDAR exploration. The occupancy grid has a resolution of 0.05 m. After mapping, AMCL provides localization and Nav2 handles global planning, local control and recovery behaviors.
 
-**Integrated components:** TurtleBot3/Gazebo Classic, SLAM Toolbox, AMCL, Nav2 (NavFn global planner, DWB local controller), TF2 and RViz. This project integrates these established packages rather than reimplementing SLAM or Nav2.
+The mission manager executes configurable waypoints through the `NavigateToPose` action, monitors feedback, and records the outcome and estimated pose error for each goal.
 
-## 1. Motion control and benchmarking
+| Mission benchmark | Result |
+|---|---:|
+| Completed missions | 5/6 |
+| Successful goals with results | 15/15 |
+| Mean summed goal execution time | 23.88 simulation s |
+| Mean summed odometry distance | 3.715 m |
+| Mean estimated final position error | 0.123 m |
+| Recorded recoveries in completed missions | 0 |
 
-![Five open-loop and five closed-loop square trajectories and closing errors](docs/figures/control_benchmark.png)
+During testing, one attempt stopped before a goal was sent because the simulation clock was not ready. The mission manager now waits for an advancing clock. The failed attempt remains in the dataset; a separate initial commissioning run is excluded from the benchmark.
 
-The controller follows four 0.50 m straight segments and four 90° turns. Open-loop motion uses fixed time intervals. Feedback motion uses odometry to regulate travel and heading. The benchmark alternates each mode and resets model poses between trials.
+## Replanning after an unexpected obstacle
+
+![Initial and revised global paths alongside executed robot trajectories](docs/figures/obstacle_replanning.png)
+
+The experiment places a cylinder (0.10 m radius) on the initial global path after the navigation goal is sent. Nav2 continues running and receives updated LiDAR observations. The experiment records global path messages, feedback, odometry and recovery events, then removes the obstacle after the trial.
+
+| Route / scenario | Outcome | Time (simulation s) | Path (m) | Recoveries |
+|---|---|---:|---:|---:|
+| Exterior / baseline | Success | 5.1 | 1.394 | 0 |
+| Exterior / obstacle #1 | Success | 115.3 | 2.790 | 9 |
+| Exterior / obstacle #2 | Timeout | — | — | — |
+| Interior / baseline | Success | 5.3 | 1.438 | 0 |
+| Interior / obstacle #1 | Success | 45.1 | 2.393 | 2 |
+
+In the successful interior trial, the initial plan intersected the obstacle center and a later plan passed approximately 0.530 m from its center. The minimum sampled robot-center distance was 0.458 m. These are center-distance metrics, not verified footprint clearance. A separate preparation failure is documented in the full dataset.
+
+The exterior timeout shows that replanning alone does not guarantee that the controller will reach its goal. The route geometries differ, so these timings are not an algorithm-speed comparison.
+
+## Open-loop vs. feedback control
+
+![Reference and executed square paths with position and heading closing errors](docs/figures/control_benchmark.png)
+
+The custom square controller executes four 0.50 m segments and four 90° turns. Open-loop control uses timed velocity commands; closed-loop control uses odometry to regulate travel and heading. The benchmark alternates controller modes and resets model poses before each trial.
 
 | Metric (mean ± sample SD) | Open loop | Feedback |
 |---|---:|---:|
@@ -52,50 +62,42 @@ The controller follows four 0.50 m straight segments and four 90° turns. Open-l
 | Odometry path length (m) | 2.027 ± 0.003 | 2.010 ± 0.001 |
 | Duration (simulation s) | 32.80 ± 0.00 | 42.12 ± 0.08 |
 
-Feedback reduced mean position closing error by 86.7%, with a 28.4% longer execution time. Errors are measured from simulated odometry, not an independent motion-capture reference.
+Feedback reduced mean position closing error by **86.7%**, with a 28.4% increase in execution time. The reported errors are odometry-based, not independent ground-truth measurements.
 
-## 2. LiDAR mapping and autonomous missions
+## System architecture
 
-![Saved SLAM occupancy grid and repeated three-waypoint missions](docs/figures/mapping_missions.png)
+```mermaid
+flowchart LR
+    G["Gazebo / TurtleBot3"] -->|scan, odom, TF| S["SLAM Toolbox"]
+    S --> H["Saved map"]
+    H --> A["AMCL"]
+    H --> N["Nav2"]
+    G -->|scan, odom, TF| A
+    A -->|map to odom TF| N
+    G -->|scan, odom| N
+    M["Mission manager"] -->|NavigateToPose| N
+    E["Obstacle experiment"] -->|NavigateToPose| N
+    E -->|Spawn / delete| G
+    N -->|cmd_vel| G
+    C["Square controller"] -->|cmd_vel| G
+    G -->|odom| C
+    M --> L["CSV / JSON logs"]
+    E --> L
+    C --> L
+    L --> P["Analysis and figures"]
+```
 
-A 2D map of the TurtleBot3 house was built using SLAM Toolbox and keyboard-controlled exploration, then saved at 0.05 m resolution. In navigation mode, AMCL estimates the robot's pose and Nav2 plans and executes paths. The custom mission manager sequences three configurable waypoints, monitors action feedback, and records per-goal outcomes.
+Mapping, navigation and standalone controller benchmarking are separate sessions. Only one velocity-command source runs at a time.
 
-| Benchmark metric | Observed result |
-|---|---:|
-| Completed missions / attempts | 5/6 |
-| Successful goals / goals with a result | 15/15 |
-| Mean summed goal execution time | 23.88 simulation s |
-| Mean summed odometry distance | 3.715 m |
-| Mean estimated final position error | 0.123 m |
-| Recorded recoveries in completed missions | 0 |
+Project-specific Python nodes handle motion control, mission sequencing, clock readiness, obstacle insertion, coordinate transforms and experiment logging. The established ROS 2 packages provide the robot simulation, SLAM, localization and navigation algorithms.
 
-The unsuccessful benchmark attempt stopped before a goal was executed because the simulation clock was not ready. A clock-readiness check was added; the recorded attempt is retained. A separate initial commissioning run (3/3 goals) is archived but excluded from the benchmark above.
+## Run the project
 
-## 3. Response to an unexpected obstacle
+**Environment:** Ubuntu 22.04 · ROS 2 Humble · Gazebo Classic · TurtleBot3 Waffle Pi
 
-![Original and revised Nav2 plans and executed trajectories for two obstacle routes](docs/figures/obstacle_replanning.png)
+See the [setup and execution guide](docs/REPRODUCIBILITY.md) for installing dependencies, building the workspace, mapping, launching Nav2 and running the experiments.
 
-The experiment node first positions the robot at a start waypoint, observes the initial global path, then inserts a previously unmapped cylinder (radius 0.10 m) on that path. Gazebo and Nav2 remain running. The node records subsequent plans, action feedback, recovery counts, trajectory and outcome, and removes the inserted object on completion or failure.
-
-| Scenario | Status | Sim. duration (s) | Odometry path (m) | Recoveries | Plans after insertion |
-|---|---|---:|---:|---:|---:|
-| Exterior baseline | Success | 5.1 | 1.394 | 0 | — |
-| Exterior obstacle #1 | Success | 115.3 | 2.790 | 9 | 99 |
-| Exterior obstacle #2 | Timeout | — | — | — | 102 |
-| Interior baseline | Success | 5.3 | 1.438 | 0 | — |
-| Interior obstacle #1 | Success | 45.1 | 2.393 | 2 | 39 |
-
-The original planned paths intersected the inserted cylinder's center. The successful interior trial produced a revised global path with a center-to-path distance of approximately 0.530 m; the recorded minimum robot-center distance was 0.458 m. These metrics indicate a detour, not certified clearance or collision-free operation. Plan counts are message counts, not counts of unique routes. A separate interior preparation failure occurred before insertion and is retained in the archive. The two routes have different geometry and start conditions; their durations are not a controlled algorithm-speed comparison.
-
-## Reproduce the project
-
-Target environment: Ubuntu 22.04, ROS 2 Humble, Gazebo Classic, TurtleBot3 Waffle Pi. Simulation only.
-
-- [Simulation setup and execution](docs/REPRODUCIBILITY.md) — install, launch mapping/navigation, run each scenario.
-- [Experiment definitions and limitations](docs/EXPERIMENTS.md) — evaluation protocols, data provenance, and known failure modes.
-- [Recorded experiment data](data/recorded_runs/) and [derived metrics](data/derived/metrics.json).
-
-The results can be analyzed without ROS or Gazebo:
+The recorded results can also be reproduced without ROS or Gazebo:
 
 ```bash
 python3 -m venv .venv
@@ -105,31 +107,22 @@ python scripts/analyze_results.py
 python -m unittest discover -s tests -v
 ```
 
-The analysis script regenerates the three figures and all derived CSV/JSON reports from the archived logs. The recorded results were collected in the lab simulation on December 27–28, 2026. Packaging has been statically and offline tested; the repackaged entry points and setup commands should be smoke-tested in the target ROS environment before relying on them.
+Offline validation runs in GitHub Actions. The ROS runtime experiments were conducted in the lab simulation; a fresh end-to-end ROS build and runtime test of the current checkout is pending.
 
-## Repository structure
+| Directory | Contents |
+|---|---|
+| `src/mobile_autonomy/` | ROS nodes, map, Nav2 configuration and benchmark script |
+| `data/recorded_runs/` | Original experiment telemetry and summaries |
+| `data/derived/` | Metrics and trial-level tables |
+| `scripts/` | Analysis and figure generation |
+| `tests/` | Offline geometry, dataset and metric checks |
 
-```text
-src/mobile_autonomy/
-  mobile_autonomy/     # control, mission, obstacle and pose nodes
-  config/              # waypoint mission and Nav2 configuration
-  maps/                # generated occupancy grid
-  scripts/             # repeatable square-controller benchmark
-data/
-  recorded_runs/       # original experiment CSV and JSON
-  derived/             # reproducible summary tables and metrics
-docs/
-  figures/             # plots from recorded telemetry
-scripts/
-  analyze_results.py   # offline analysis
-tests/                 # offline analysis and data integrity checks
-```
+## Experiment notes
 
-## Limitations and next steps
+- All results were collected in simulation. Localization and odometry errors are estimates, not independent ground-truth errors.
+- The map has incomplete and noisy areas; map accuracy was not independently measured.
+- The added obstacle is stationary after insertion. More matched-start-position trials and footprint-aware collision measurements are needed before making general reliability claims.
 
-- Results are simulation-only and use odometry and estimated localization, not independent ground truth.
-- The recorded map includes incomplete or noisy regions; no formal mapping-accuracy evaluation was conducted.
-- The obstacle experiment uses a static cylinder inserted during execution, not a moving agent. Success was not universal.
-- Future work: repeated trials with matched start poses, independent ground-truth error, footprint-aware collision metrics, and a moving-obstacle scenario.
+[Experimental methods and dataset](docs/EXPERIMENTS.md) · [Derived metrics](data/derived/metrics.json) · [Third-party notices](THIRD_PARTY_NOTICES.md) · [License status](LICENSE_STATUS.md)
 
-See [third-party notices](THIRD_PARTY_NOTICES.md) and [license status](LICENSE_STATUS.md).
+For technical questions, use the repository's Issues tab.

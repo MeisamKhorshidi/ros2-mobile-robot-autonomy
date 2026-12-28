@@ -4,7 +4,7 @@
   <name>mobile_autonomy</name>
   <version>0.1.0</version>
   <description>Simulation-only ROS 2 mobile robot control, SLAM and autonomous navigation evaluation.</description>
-  <maintainer email="maintainer@example.invalid">Meisam Khorshidi</maintainer>
+  <maintainer email="143117848+MeisamKhorshidi@users.noreply.github.com">Meisam Khorshidi</maintainer>
   <license>LicenseRef-Not-Yet-Licensed</license>
   <exec_depend>ament_index_python</exec_depend>
   <exec_depend>rclpy</exec_depend>

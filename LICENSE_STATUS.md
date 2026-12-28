@@ -1,5 +1,7 @@
 # License status
 
-No license for the original project code, documentation, or experiment data has been selected yet. The Apache-2.0 license included in licenses/ is for the upstream-derived configuration referenced in THIRD_PARTY_NOTICES.md, not a blanket grant over the original work.
+No open-source license has been selected for the original project code, documentation, or experiment data.
 
-Before publishing, the project owner should confirm the licensing terms for their contributions and any course-related material. The package metadata contains a placeholder maintainer email and a not-yet-licensed marker; replace these when the owner chooses the publication details.
+The Apache-2.0 license under `licenses/` applies to the upstream-derived configuration described in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). It does not change the licensing status of other project materials.
+
+For questions or permission requests, use the repository's Issues tab.

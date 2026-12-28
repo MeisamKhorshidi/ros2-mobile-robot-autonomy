@@ -16,7 +16,7 @@ setup(
     install_requires=["setuptools", "PyYAML"],
     zip_safe=False,
     maintainer="Meisam Khorshidi",
-    maintainer_email="maintainer@example.invalid",
+    maintainer_email="143117848+MeisamKhorshidi@users.noreply.github.com",
     description="ROS 2 simulation, waypoint control and autonomous navigation experiments",
     license="LicenseRef-Not-Yet-Licensed",
     entry_points={
