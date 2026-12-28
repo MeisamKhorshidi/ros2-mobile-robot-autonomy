@@ -1,0 +1,9 @@
+{
+  "mode": "feedback",
+  "status": "completed",
+  "side_length_m": 0.5,
+  "closing_error_m": 0.0032083900918657695,
+  "heading_error_deg": 0.743081329813607,
+  "path_length_m": 2.0105513173256764,
+  "duration_s": 42.10000000000002
+}

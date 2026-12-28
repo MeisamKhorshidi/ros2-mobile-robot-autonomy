@@ -1,0 +1,7 @@
+run,route,trial,status,raw_status,obstacle_spawned,duration_sim_s,duration_wall_s,wall_timeout_limit_s,path_length_odom_m,recorded_odometry_length_m,estimated_goal_error_m,recoveries,max_feedback_recoveries,plans_received,plans_after_spawn,min_robot_center_distance_m,initial_plan_obstacle_distance_m,selected_detour_plan_id,selected_detour_center_distance_m
+obstacle_20261228_093719_016176,Exterior,Baseline,SUCCEEDED,SUCCEEDED,False,5.1,5.179,,1.3934,1.3933596400229729,0.2638,0,0,6,0,,,,
+obstacle_20261228_094009_914297,Exterior,Obstacle 1,SUCCEEDED,SUCCEEDED,True,115.3,116.495,,2.79,2.789993891769454,0.0807,9,9,100,99,0.4820544714291552,0.0,1,0.5663310000316936
+obstacle_20261228_094307_057598,Exterior,Obstacle 2,TIMEOUT,ERROR,True,,,120,,1.9983319169316953,,,10,103,102,0.29384581328791914,0.0,2,0.476551100740898
+obstacle_20261228_095017_812413,Interior,Preparation failed,PREPARATION_FAILED,ERROR,False,,,,,,,,,0,0,,,,
+obstacle_20261228_095901_922371,Interior,Baseline,SUCCEEDED,SUCCEEDED,False,5.3,5.378,,1.4377,1.4377002562813592,0.2313,0,0,6,0,,,,
+obstacle_20261228_100043_048173,Interior,Obstacle 1,SUCCEEDED,SUCCEEDED,True,45.1,45.966,,2.3931,2.391942598559768,0.0434,2,2,40,39,0.45761893416690647,0.0,2,0.5295419294130841

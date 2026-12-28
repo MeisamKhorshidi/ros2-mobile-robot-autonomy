@@ -1,0 +1,190 @@
+{
+  "square_control": {
+    "open_loop": {
+      "trials": 5,
+      "completed": 5,
+      "closing_error_m": {
+        "mean": 0.028271232922833286,
+        "sample_sd": 0.005504848259940887
+      },
+      "heading_error_deg": {
+        "mean": 6.43358395743288,
+        "sample_sd": 0.46842372878468225
+      },
+      "path_length_m": {
+        "mean": 2.0266416630673443,
+        "sample_sd": 0.0028363344755179846
+      },
+      "duration_s": {
+        "mean": 32.79999999999999,
+        "sample_sd": 5.084229945850415e-14
+      }
+    },
+    "feedback": {
+      "trials": 5,
+      "completed": 5,
+      "closing_error_m": {
+        "mean": 0.0037485488801199144,
+        "sample_sd": 0.0007942447113771897
+      },
+      "heading_error_deg": {
+        "mean": 0.7651146626275078,
+        "sample_sd": 0.04778028539711836
+      },
+      "path_length_m": {
+        "mean": 2.0103729341838905,
+        "sample_sd": 0.001064118018369315
+      },
+      "duration_s": {
+        "mean": 42.12000000000002,
+        "sample_sd": 0.08366600265342998
+      }
+    }
+  },
+  "closing_error_reduction_percent": 86.74076616908916,
+  "mission_benchmark": {
+    "attempts": 6,
+    "completed": 5,
+    "successful_waypoints": 15,
+    "goals_with_result": 15,
+    "mean_sum_goal_duration_sim_s": 23.88,
+    "mean_sum_path_length_odom_m": 3.71522,
+    "mean_estimated_goal_error_m": 0.12329999999999999,
+    "max_estimated_goal_error_m": 0.2502,
+    "recoveries": 0
+  },
+  "obstacle_trials": [
+    {
+      "run": "obstacle_20261228_093719_016176",
+      "route": "Exterior",
+      "trial": "Baseline",
+      "status": "SUCCEEDED",
+      "raw_status": "SUCCEEDED",
+      "obstacle_spawned": false,
+      "duration_sim_s": 5.1,
+      "duration_wall_s": 5.179,
+      "wall_timeout_limit_s": null,
+      "path_length_odom_m": 1.3934,
+      "recorded_odometry_length_m": 1.3933596400229729,
+      "estimated_goal_error_m": 0.2638,
+      "recoveries": 0,
+      "max_feedback_recoveries": 0,
+      "plans_received": 6,
+      "plans_after_spawn": 0,
+      "min_robot_center_distance_m": null,
+      "initial_plan_obstacle_distance_m": null,
+      "selected_detour_plan_id": null,
+      "selected_detour_center_distance_m": null
+    },
+    {
+      "run": "obstacle_20261228_094009_914297",
+      "route": "Exterior",
+      "trial": "Obstacle 1",
+      "status": "SUCCEEDED",
+      "raw_status": "SUCCEEDED",
+      "obstacle_spawned": true,
+      "duration_sim_s": 115.3,
+      "duration_wall_s": 116.495,
+      "wall_timeout_limit_s": null,
+      "path_length_odom_m": 2.79,
+      "recorded_odometry_length_m": 2.789993891769454,
+      "estimated_goal_error_m": 0.0807,
+      "recoveries": 9,
+      "max_feedback_recoveries": 9,
+      "plans_received": 100,
+      "plans_after_spawn": 99,
+      "min_robot_center_distance_m": 0.4820544714291552,
+      "initial_plan_obstacle_distance_m": 0.0,
+      "selected_detour_plan_id": 1,
+      "selected_detour_center_distance_m": 0.5663310000316936
+    },
+    {
+      "run": "obstacle_20261228_094307_057598",
+      "route": "Exterior",
+      "trial": "Obstacle 2",
+      "status": "TIMEOUT",
+      "raw_status": "ERROR",
+      "obstacle_spawned": true,
+      "duration_sim_s": null,
+      "duration_wall_s": null,
+      "wall_timeout_limit_s": 120,
+      "path_length_odom_m": null,
+      "recorded_odometry_length_m": 1.9983319169316953,
+      "estimated_goal_error_m": null,
+      "recoveries": null,
+      "max_feedback_recoveries": 10,
+      "plans_received": 103,
+      "plans_after_spawn": 102,
+      "min_robot_center_distance_m": 0.29384581328791914,
+      "initial_plan_obstacle_distance_m": 0.0,
+      "selected_detour_plan_id": 2,
+      "selected_detour_center_distance_m": 0.476551100740898
+    },
+    {
+      "run": "obstacle_20261228_095017_812413",
+      "route": "Interior",
+      "trial": "Preparation failed",
+      "status": "PREPARATION_FAILED",
+      "raw_status": "ERROR",
+      "obstacle_spawned": false,
+      "duration_sim_s": null,
+      "duration_wall_s": null,
+      "wall_timeout_limit_s": null,
+      "path_length_odom_m": null,
+      "recorded_odometry_length_m": null,
+      "estimated_goal_error_m": null,
+      "recoveries": null,
+      "max_feedback_recoveries": null,
+      "plans_received": 0,
+      "plans_after_spawn": 0,
+      "min_robot_center_distance_m": null,
+      "initial_plan_obstacle_distance_m": null,
+      "selected_detour_plan_id": null,
+      "selected_detour_center_distance_m": null
+    },
+    {
+      "run": "obstacle_20261228_095901_922371",
+      "route": "Interior",
+      "trial": "Baseline",
+      "status": "SUCCEEDED",
+      "raw_status": "SUCCEEDED",
+      "obstacle_spawned": false,
+      "duration_sim_s": 5.3,
+      "duration_wall_s": 5.378,
+      "wall_timeout_limit_s": null,
+      "path_length_odom_m": 1.4377,
+      "recorded_odometry_length_m": 1.4377002562813592,
+      "estimated_goal_error_m": 0.2313,
+      "recoveries": 0,
+      "max_feedback_recoveries": 0,
+      "plans_received": 6,
+      "plans_after_spawn": 0,
+      "min_robot_center_distance_m": null,
+      "initial_plan_obstacle_distance_m": null,
+      "selected_detour_plan_id": null,
+      "selected_detour_center_distance_m": null
+    },
+    {
+      "run": "obstacle_20261228_100043_048173",
+      "route": "Interior",
+      "trial": "Obstacle 1",
+      "status": "SUCCEEDED",
+      "raw_status": "SUCCEEDED",
+      "obstacle_spawned": true,
+      "duration_sim_s": 45.1,
+      "duration_wall_s": 45.966,
+      "wall_timeout_limit_s": null,
+      "path_length_odom_m": 2.3931,
+      "recorded_odometry_length_m": 2.391942598559768,
+      "estimated_goal_error_m": 0.0434,
+      "recoveries": 2,
+      "max_feedback_recoveries": 2,
+      "plans_received": 40,
+      "plans_after_spawn": 39,
+      "min_robot_center_distance_m": 0.45761893416690647,
+      "initial_plan_obstacle_distance_m": 0.0,
+      "selected_detour_plan_id": 2,
+      "selected_detour_center_distance_m": 0.5295419294130841
+    }
+  ]
+}

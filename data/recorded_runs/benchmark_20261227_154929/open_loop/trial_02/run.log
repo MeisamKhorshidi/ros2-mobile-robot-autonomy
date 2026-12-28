@@ -1,0 +1,30 @@
+[INFO] [1798404653.234612571] [square_controller]: Controller mode: open_loop
+[INFO] [1798404653.297092191] [square_controller]: Starting square trajectory
+[INFO] [1798404657.540585263] [square_controller]: Leg 1: settle_drive
+[INFO] [1798404657.948458982] [square_controller]: Leg 1: turn
+[INFO] [1798404661.190497848] [square_controller]: Leg 1: settle_turn
+[INFO] [1798404661.595845837] [square_controller]: Leg 2: drive
+[INFO] [1798404665.842045964] [square_controller]: Leg 2: settle_drive
+[INFO] [1798404666.244548803] [square_controller]: Leg 2: turn
+[INFO] [1798404669.479962411] [square_controller]: Leg 2: settle_turn
+[INFO] [1798404669.880241855] [square_controller]: Leg 3: drive
+[INFO] [1798404674.098223215] [square_controller]: Leg 3: settle_drive
+[INFO] [1798404674.503364939] [square_controller]: Leg 3: turn
+[INFO] [1798404677.723380364] [square_controller]: Leg 3: settle_turn
+[INFO] [1798404678.131505329] [square_controller]: Leg 4: drive
+[INFO] [1798404682.346047330] [square_controller]: Leg 4: settle_drive
+[INFO] [1798404682.746847843] [square_controller]: Leg 4: turn
+[INFO] [1798404685.964001883] [square_controller]: Leg 4: settle_turn
+
+===== SQUARE TRAJECTORY RESULTS =====
+{
+  "mode": "open_loop",
+  "status": "completed",
+  "side_length_m": 0.5,
+  "closing_error_m": 0.021028078912428416,
+  "heading_error_deg": 6.2558041946475935,
+  "path_length_m": 2.026604517790341,
+  "duration_s": 32.80000000000007
+}
+
+Results saved to: <workspace>/results/benchmark_20261227_154929/open_loop/trial_02

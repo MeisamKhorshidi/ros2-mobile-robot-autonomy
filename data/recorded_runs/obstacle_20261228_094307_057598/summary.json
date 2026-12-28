@@ -1,0 +1,29 @@
+{
+  "mode": "obstacle",
+  "start_pose_estimated_m": [
+    -0.24547706368413846,
+    -1.161027238055901
+  ],
+  "goal_m": [
+    1.316033,
+    -1.256255
+  ],
+  "status": "ERROR",
+  "error": "Experiment timed out",
+  "obstacle_removed": true,
+  "obstacle_spawned": true,
+  "obstacle_map_m": [
+    0.6063039853618122,
+    -1.2253483713470166
+  ],
+  "obstacle_world_m": [
+    1.0202777035923292,
+    -1.310211859268473
+  ],
+  "spawn_sim_time_s": 63106.1,
+  "plans_received": 103,
+  "plans_after_spawn": 102,
+  "initial_plan_length_m": 1.6253288927600007,
+  "min_robot_center_distance_m": 0.29384581328791914,
+  "initial_plan_obstacle_distance_m": 0.0
+}

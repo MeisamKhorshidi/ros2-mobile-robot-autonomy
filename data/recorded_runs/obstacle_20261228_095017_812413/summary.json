@@ -1,0 +1,20 @@
+{
+  "mode": "baseline",
+  "start_target_m": [
+    -6.298031,
+    3.878194
+  ],
+  "goal_m": [
+    -6.419822,
+    2.26084
+  ],
+  "status": "ERROR",
+  "error": "Starting pose preparation failed",
+  "obstacle_spawned": false,
+  "obstacle_map_m": null,
+  "obstacle_world_m": null,
+  "spawn_sim_time_s": null,
+  "plans_received": 0,
+  "plans_after_spawn": 0,
+  "initial_plan_length_m": null
+}

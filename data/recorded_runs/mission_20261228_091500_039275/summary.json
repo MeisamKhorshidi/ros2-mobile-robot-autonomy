@@ -1,0 +1,43 @@
+{
+  "mission_status": "COMPLETED",
+  "total_waypoints": 3,
+  "successful_waypoints": 3,
+  "results": [
+    {
+      "waypoint": "WP1",
+      "status": "SUCCEEDED",
+      "goal_x_m": 1.316033,
+      "goal_y_m": -1.256255,
+      "duration_sim_s": 6.1,
+      "duration_wall_s": 6.123,
+      "path_length_odom_m": 1.3639,
+      "estimated_position_error_m": 0.2429,
+      "estimated_heading_error_deg": 13.206,
+      "recoveries": 0
+    },
+    {
+      "waypoint": "WP2",
+      "status": "SUCCEEDED",
+      "goal_x_m": 0.723221,
+      "goal_y_m": -1.860674,
+      "duration_sim_s": 8.0,
+      "duration_wall_s": 8.085,
+      "path_length_odom_m": 0.8573,
+      "estimated_position_error_m": 0.0456,
+      "estimated_heading_error_deg": 13.879,
+      "recoveries": 0
+    },
+    {
+      "waypoint": "WP3",
+      "status": "SUCCEEDED",
+      "goal_x_m": -0.272697,
+      "goal_y_m": -1.161438,
+      "duration_sim_s": 6.7,
+      "duration_wall_s": 6.776,
+      "path_length_odom_m": 1.3796,
+      "estimated_position_error_m": 0.0724,
+      "estimated_heading_error_deg": 13.025,
+      "recoveries": 0
+    }
+  ]
+}

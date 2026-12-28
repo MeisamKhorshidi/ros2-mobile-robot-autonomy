@@ -1,0 +1,33 @@
+{
+  "mode": "obstacle",
+  "start_pose_estimated_m": [
+    -0.22402503837211116,
+    -1.1915654753935594
+  ],
+  "goal_m": [
+    1.316033,
+    -1.256255
+  ],
+  "status": "SUCCEEDED",
+  "duration_sim_s": 115.3,
+  "duration_wall_s": 116.495,
+  "path_length_odom_m": 2.79,
+  "estimated_goal_error_m": 0.0807,
+  "recoveries": 9,
+  "obstacle_removed": true,
+  "obstacle_spawned": true,
+  "obstacle_map_m": [
+    0.6302328187261921,
+    -1.2246579111316498
+  ],
+  "obstacle_world_m": [
+    1.0983382172371978,
+    -1.3486566649026104
+  ],
+  "spawn_sim_time_s": 62934.4,
+  "plans_received": 100,
+  "plans_after_spawn": 99,
+  "initial_plan_length_m": 1.5704901567515481,
+  "min_robot_center_distance_m": 0.4820544714291552,
+  "initial_plan_obstacle_distance_m": 0.0
+}

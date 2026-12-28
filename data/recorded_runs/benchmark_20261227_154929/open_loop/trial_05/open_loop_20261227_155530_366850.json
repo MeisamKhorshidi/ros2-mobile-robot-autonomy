@@ -1,0 +1,9 @@
+{
+  "mode": "open_loop",
+  "status": "completed",
+  "side_length_m": 0.5,
+  "closing_error_m": 0.02727894543883505,
+  "heading_error_deg": 6.255804518415612,
+  "path_length_m": 2.0266060561963517,
+  "duration_s": 32.799999999999955
+}

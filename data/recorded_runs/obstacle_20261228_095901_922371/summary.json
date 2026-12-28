@@ -1,0 +1,28 @@
+{
+  "mode": "baseline",
+  "start_target_m": [
+    -6.298031,
+    3.878194
+  ],
+  "goal_m": [
+    -6.419822,
+    2.26084
+  ],
+  "start_pose_estimated_m": [
+    -6.287630778504579,
+    3.8679352799971167
+  ],
+  "status": "SUCCEEDED",
+  "duration_sim_s": 5.3,
+  "duration_wall_s": 5.378,
+  "path_length_odom_m": 1.4377,
+  "estimated_goal_error_m": 0.2313,
+  "recoveries": 0,
+  "obstacle_spawned": false,
+  "obstacle_map_m": null,
+  "obstacle_world_m": null,
+  "spawn_sim_time_s": null,
+  "plans_received": 6,
+  "plans_after_spawn": 0,
+  "initial_plan_length_m": 1.6620892204471795
+}
